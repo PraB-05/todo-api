@@ -9,6 +9,18 @@ VALID_TODO = {
 def create_todo(client, **overrides):
     return client.post('/todos',json = {**VALID_TODO , **overrides})
 
+# Smoke Testing
+
+
+def test_smoke_main_endpoints_respond(client):
+    """Quick check that every main endpoint responds before deeper testing."""
+    assert client.post("/todos", json={"title": "Smoke", "due_date": "2026-12-20"}).status_code == 201
+    assert client.get("/todos").status_code == 200
+    assert client.get("/todos/1").status_code == 200
+    assert client.patch("/todos/1", json={"is_completed": True}).status_code == 200
+    assert client.delete("/todos/1").status_code == 204
+
+
 # CREATE::
 
 def test_create_todo_returns_201_with_saved_data(client):
